@@ -55,7 +55,6 @@ a:hover { color: var(--akzent-zeiger); text-decoration-thickness: 2px; }
 }
 a.name, a.name:hover { color: var(--text); text-decoration: none; }
 .logo { display: block; width: 30px; height: 30px; }
-.logo-zeichen { display: none; }
 .kopf nav {
   display: flex;
   flex-wrap: wrap;
@@ -173,8 +172,4 @@ ol strong { display: block; font-weight: 600; }
   .logo { width: 28px; height: 28px; }
 }
 
-/* Dunkler Grund: Zeichen ohne Feld in der Textfarbe */
-@media (prefers-color-scheme: dark) {
-  .logo-feld { display: none; }
-  .logo-zeichen { display: block; }
-}
+/* Beim Titel steht hell wie dunkel nur das Zeichen in der Textfarbe. */
