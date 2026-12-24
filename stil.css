@@ -96,16 +96,6 @@ h3 {
 .klein { font-size: 0.8333rem; color: var(--gedaempft); }
 .gross { font-size: 1.2222rem; font-weight: 600; line-height: 1.45; }
 
-/* Startseite: h2 sind Abschnittstitel */
-.seite-start h2 {
-  margin: 4rem 0 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--linie);
-  font-size: 0.7222rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gedaempft);
-}
 ol { margin: 0; padding: 0; list-style: none; counter-reset: punkt; }
 ol li {
   position: relative;
@@ -122,17 +112,6 @@ ol li::before {
   color: var(--gedaempft);
 }
 ol strong { display: block; font-weight: 600; }
-.art {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0.35rem 0 0.35rem;
-  font-size: 0.8333rem;
-  color: var(--gedaempft);
-}
-.seite-start h3 + .art + p { margin-bottom: 2.25rem; }
-.seite-start h3 + .art + p:last-child { margin-bottom: 0; }
-
 /* Zustandsmarke: neutral, das Wort trägt die Bedeutung */
 .marke {
   padding: 0.05rem 0.6rem;
@@ -142,6 +121,331 @@ ol strong { display: block; font-weight: 600; }
   font-size: 0.7222rem;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+/* ---- Fassung start ------------------------------------------------------
+   Volle Breite, Inhalt auf einem Blatt von höchstens 60rem, Lesetext schmal. */
+.breit {
+  --feder: cubic-bezier(0.3, 1.35, 0.5, 1);
+  --ruhig: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --schatten: color-mix(in oklab, var(--text) 20%, transparent);
+  --bahn: var(--zeiger);
+  --marke-fl: var(--karte);
+  max-width: none;
+  padding: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .breit { --schatten: color-mix(in oklab, var(--grund) 85%, transparent); --bahn: var(--grund); --marke-fl: var(--zeiger); }
+}
+
+/* Kopfleiste: bleibt oben, durchscheinend; ohne Unterstützung deckend */
+.breit .kopf {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.6rem max(1.5rem, calc((100% - 60rem) / 2));
+  border-bottom: 1px solid var(--linie);
+  background: var(--grund);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and (color: color-mix(in oklab, red, blue)) {
+  .breit .kopf {
+    background: color-mix(in oklab, var(--grund) 80%, transparent);
+    -webkit-backdrop-filter: saturate(1.5) blur(18px);
+    backdrop-filter: saturate(1.5) blur(18px);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .breit .kopf { background: var(--grund); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.breit .kopf nav { gap: 0.15rem; margin-right: -0.7rem; }
+.breit .kopf nav a {
+  padding: 0.45rem 0.7rem;
+  border-radius: 9px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.breit .kopf nav a:hover { background: var(--zeiger); }
+.breit .kopf nav [aria-current] { background: var(--knopf); }
+.breit .sprung:focus { z-index: 3; padding: 0.4rem 0.7rem; background: var(--karte); }
+
+/* Blatt: drei Spalten, damit ein Band über die volle Breite laufen kann */
+.breit main, .band {
+  display: grid;
+  grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 60rem) minmax(1.5rem, 1fr);
+  align-content: start;
+}
+.breit main { padding: 5rem 0 7rem; }
+.breit main > *, .band > * { grid-column: 2; }
+.breit main > .band {
+  grid-column: 1 / -1;
+  margin: 6rem 0 0;
+  padding: 5rem 0;
+  background: var(--versenkt);
+}
+
+/* Schriftgrade: groß wird eng gesetzt, Lesetext bleibt normal */
+.breit h1 { font-size: 2.6rem; font-weight: 650; line-height: 1.08; letter-spacing: -0.022em; }
+.breit h2 {
+  margin: 6rem 0 1.75rem;
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.breit h3 { font-size: 1.3333rem; line-height: 1.25; letter-spacing: -0.01em; }
+.breit .band > h2:first-child { margin-top: 0; }
+.breit .art { margin: 0 0 1rem; line-height: 1.5; }
+.breit .marke { background: var(--knopf); font-size: 0.7778rem; }
+.lauf { max-width: 35rem; font-size: 1.1111rem; }
+.aussage {
+  max-width: 44rem;
+  font-size: 1.6667rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+.auftakt + .aussage { margin: 5.5rem 0 0; }
+
+/* Auftakt: Überschrift, ein Satz, Produktbild */
+.auftakt { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.breit .auftakt h1 {
+  max-width: 48rem;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 10vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.breit .einstieg {
+  max-width: 36rem;
+  margin-bottom: 1.75rem;
+  color: var(--gedaempft);
+  font-size: 1.3333rem;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+.auftakt .fenster { width: 100%; margin-top: 2rem; }
+.knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: none; }
+.band .knoepfe { justify-content: flex-start; }
+.knoepfe a {
+  padding: 0.7rem 1.25rem;
+  border-radius: 9px;
+  background: var(--knopf);
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s, scale 0.25s var(--feder);
+}
+.knoepfe a:hover { background: var(--zeiger); color: var(--text); }
+.knoepfe a:first-child { background: var(--akzent); color: var(--auf-akzent); }
+.knoepfe a:first-child:hover { background: var(--akzent-zeiger); }
+.knoepfe a:active { scale: 0.96; }
+
+/* Produktbild im Fensterrahmen */
+.fenster { margin: 0; }
+.fenster picture {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  background: var(--karte);
+  box-shadow: 0 2px 6px var(--schatten), 0 28px 60px -18px var(--schatten);
+}
+.fenster img { display: block; width: 100%; height: auto; }
+.fenster figcaption { margin-top: 0.9rem; color: var(--gedaempft); font-size: 0.8333rem; text-align: center; }
+.band > .fenster { margin-top: 1.5rem; }
+
+/* Punkte: zwei Spalten, je Titel und Text */
+ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+ul li { padding-top: 1.1rem; border-top: 1px solid var(--linie); }
+ul strong { display: block; margin-bottom: 0.3rem; font-size: 1.1667rem; font-weight: 600; line-height: 1.35; }
+
+/* Karten: die ganze Fläche ist der Link */
+.karten { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.karte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2rem 2rem 0;
+  border: 1px solid var(--linie);
+  border-radius: 14px;
+  background: var(--karte);
+  transition: transform 0.35s var(--feder), box-shadow 0.35s var(--ruhig);
+}
+.karte h3 { margin: 0 0 0.6rem; font-size: 1.5556rem; }
+.karte .weiter { margin-bottom: 2rem; }
+.karte .weiter a::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 13px; }
+.karte .weiter a:focus-visible { outline: none; }
+.karte:has(a:focus-visible) { outline: 2px solid var(--akzent); outline-offset: 3px; }
+.karte .weiter a::after {
+  content: "›" / "";
+  display: inline-block;
+  margin-left: 0.35em;
+  transition: translate 0.3s var(--feder);
+}
+.karte .fenster { margin-top: auto; }
+.karte .fenster picture { border-bottom: 0; border-radius: 10px 10px 0 0; }
+.karte .fenster img {
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: 0 0;
+  transform-origin: 50% 0;
+  transition: transform 0.6s var(--ruhig);
+}
+/* Die Unterschrift steht über dem Bild, weil das Bild unten aus der Karte läuft. */
+.karte .fenster:has(figcaption) { display: flex; flex-direction: column-reverse; }
+.karte .fenster figcaption { margin: 0 0 0.6rem; text-align: left; }
+.karte:hover, .karte:focus-within { box-shadow: 0 2px 6px var(--schatten), 0 22px 44px -18px var(--schatten); }
+@media (hover: hover) {
+  .karte:hover { transform: translateY(-6px); }
+}
+.karte:focus-within { transform: translateY(-6px); }
+.karte:hover .fenster img, .karte:focus-within .fenster img { transform: scale(1.03); }
+.karte:hover .weiter a::after, .karte:focus-within .weiter a::after { translate: 0.25em 0; }
+.karte:active { transform: scale(0.985); }
+
+.hinweis {
+  max-width: 44rem;
+  padding: 1.75rem 2rem;
+  border-radius: 14px;
+  background: var(--akzent-fl);
+}
+.hinweis p { max-width: none; font-size: 1.1111rem; }
+.hinweis > :last-child { margin-bottom: 0; }
+
+/* Rundgang: Radio-Knöpfe schalten die Tafeln um, die Marke gleitet zum gewählten Punkt */
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.rundgang { position: relative; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rundgang > input { position: absolute; top: 0; left: 50%; margin: 0; opacity: 0; pointer-events: none; }
+.leiste {
+  --platz: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--punkte), minmax(0, 1fr));
+  max-width: 38rem;
+  margin: 0 0 2.5rem;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--bahn);
+}
+.punkte-2 { --punkte: 2; }
+.punkte-3 { --punkte: 3; }
+.punkte-4 { --punkte: 4; }
+.punkte-5 { --punkte: 5; }
+.leiste::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--punkte));
+  border-radius: 9px;
+  background: var(--marke-fl);
+  box-shadow: 0 1px 3px var(--schatten);
+  transform: translateX(calc(100% * var(--platz)));
+  transition: transform 0.35s var(--feder);
+}
+.leiste label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.25rem;
+  border-radius: 9px;
+  font-size: 0.9444rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, scale 0.25s var(--feder);
+}
+.leiste label:hover { background: color-mix(in oklab, var(--marke-fl) 45%, transparent); }
+.leiste label:active { scale: 0.96; }
+.rundgang > input:nth-of-type(2):checked ~ .leiste { --platz: 1; }
+.rundgang > input:nth-of-type(3):checked ~ .leiste { --platz: 2; }
+.rundgang > input:nth-of-type(4):checked ~ .leiste { --platz: 3; }
+.rundgang > input:nth-of-type(5):checked ~ .leiste { --platz: 4; }
+.rundgang > input:nth-of-type(1):focus-visible ~ .leiste label:nth-of-type(1),
+.rundgang > input:nth-of-type(2):focus-visible ~ .leiste label:nth-of-type(2),
+.rundgang > input:nth-of-type(3):focus-visible ~ .leiste label:nth-of-type(3),
+.rundgang > input:nth-of-type(4):focus-visible ~ .leiste label:nth-of-type(4),
+.rundgang > input:nth-of-type(5):focus-visible ~ .leiste label:nth-of-type(5) {
+  outline: 2px solid var(--akzent);
+  outline-offset: 2px;
+}
+/* Alle Tafeln liegen übereinander, so springt die Seite beim Umschalten nicht. */
+.tafeln { display: grid; }
+.tafel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0 2.5rem;
+  align-content: start;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  /* Die alte Tafel geht zuerst, damit sich die Texte nicht überlagern. */
+  transition: opacity 0.1s, transform 0s 0.1s, visibility 0s 0.1s;
+}
+.rundgang > input:nth-of-type(1):checked ~ .tafeln > :nth-child(1),
+.rundgang > input:nth-of-type(2):checked ~ .tafeln > :nth-child(2),
+.rundgang > input:nth-of-type(3):checked ~ .tafeln > :nth-child(3),
+.rundgang > input:nth-of-type(4):checked ~ .tafeln > :nth-child(4),
+.rundgang > input:nth-of-type(5):checked ~ .tafeln > :nth-child(5) {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s var(--ruhig) 0.1s, transform 0.4s var(--ruhig) 0.1s, visibility 0s 0.1s;
+}
+.tafel p { max-width: 35rem; }
+.tafel .fenster { grid-column: 1 / -1; margin-top: 1rem; }
+.tafel .hoch { width: 50%; margin-inline: auto; }
+@media (forced-colors: active) {
+  .leiste::before { border: 2px solid; }
+}
+
+.breit .fuss { padding: 1.5rem max(1.5rem, calc((100% - 60rem) / 2)) 2rem; }
+
+/* Bewegung nur, wo sie erwünscht ist und der Browser sie kann; sonst ist alles sofort sichtbar */
+html { scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .breit main > h2, .breit main > .aussage, .breit ul li, .karte, .band > *, .hinweis {
+      animation: auftauchen linear both;
+      animation-timeline: view();
+      /* Fester Weg statt Anteil: Hohe Blöcke wie der Rundgang wären sonst lange halb durchsichtig. */
+      animation-range: entry 0% entry 9rem;
+    }
+    .auftakt .fenster picture {
+      animation: naeher linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 22rem;
+    }
+  }
+}
+@keyframes auftauchen { from { opacity: 0; translate: 0 2.5rem; } }
+@keyframes naeher { from { scale: 0.94; } }
+@media (prefers-reduced-motion: reduce) {
+  .breit *, .breit *::before, .breit *::after { transition: none !important; }
+  .karte:hover, .karte:focus-within, .karte:active,
+  .karte:hover .fenster img, .karte:focus-within .fenster img { transform: none; }
+  .knoepfe a:active, .leiste label:active { scale: none; }
 }
 
 /* Platzhalter: ein Satz, mehr nicht */
@@ -170,6 +474,30 @@ ol strong { display: block; font-weight: 600; }
   main { padding: 2rem 0 4rem; }
   h1 { font-size: 1.6471rem; }
   .logo { width: 28px; height: 28px; }
+  .breit main, .band { grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem; }
+  .breit main { padding: 3rem 0 5rem; }
+  .breit main > .band { margin-top: 4rem; padding: 3.5rem 0; }
+  .breit .kopf, .breit .fuss { padding-inline: 1.25rem; }
+  .breit .kopf { column-gap: 0.5rem; }
+  .breit .kopf nav { gap: 0; margin: 0 -0.5rem; }
+  .breit .kopf nav a { padding: 0.55rem 0.5rem; }
+  .breit h1 { font-size: 2rem; }
+  .breit h2 { margin: 4rem 0 1.25rem; font-size: 1.6471rem; }
+  .breit .einstieg { font-size: 1.1765rem; }
+  .auftakt + .aussage { margin-top: 3.5rem; }
+  .aussage { font-size: 1.3529rem; }
+  .auftakt .fenster { margin-top: 1rem; }
+  .auftakt:has(.fenster) .einstieg { margin-bottom: 1.25rem; }
+  ul, .karten { grid-template-columns: 1fr; }
+  .karte { padding: 1.5rem 1.5rem 0; }
+  .hinweis { padding: 1.4rem 1.5rem; }
+  .leiste { margin-bottom: 2rem; }
+  .leiste label { padding: 0; font-size: 0.7647rem; }
+  /* Die breite Tabelle lässt sich am Telefon im Rahmen zur Seite wischen. */
+  .seite-erp .band .fenster picture { overflow-x: auto; overscroll-behavior-x: contain; }
+  .seite-erp .band .fenster img { width: 52rem; max-width: none; }
+  .tafel { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .tafel .hoch { width: 100%; }
 }
 
 /* Beim Titel steht hell wie dunkel nur das Zeichen in der Textfarbe. */
