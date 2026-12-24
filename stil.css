@@ -46,15 +46,16 @@ a:hover { color: var(--akzent-zeiger); text-decoration-thickness: 2px; }
 .name {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.1111rem;
   font-weight: 600;
   line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 a.name, a.name:hover { color: var(--text); text-decoration: none; }
-.logo { display: block; width: 30px; height: 30px; }
+.logo { display: block; width: 26px; height: 26px; }
 .kopf nav {
   display: flex;
   flex-wrap: wrap;
@@ -473,7 +474,6 @@ html { scroll-padding-top: 5rem; }
   body { padding: 0 1.25rem; }
   main { padding: 2rem 0 4rem; }
   h1 { font-size: 1.6471rem; }
-  .logo { width: 28px; height: 28px; }
   .breit main, .band { grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem; }
   .breit main { padding: 3rem 0 5rem; }
   .breit main > .band { margin-top: 4rem; padding: 3.5rem 0; }
