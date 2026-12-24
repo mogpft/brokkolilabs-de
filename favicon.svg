@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Brokkoli Labs</title>
+<rect width="1024" height="1024" rx="225" ry="225" fill="#2b2823"/>
+<g transform="translate(0 34)">
+<path d="M 410 792 C 410 752 412 722 416 692 C 388 660 358 610 352 540 L 672 540 C 666 610 636 660 608 692 C 612 722 614 752 614 792 Q 512 808 410 792 Z" fill="#eeebe5"/>
+<path d="M 438 556 C 448 590 462 622 478 650 C 484 620 484 590 480 556 Z" fill="#2b2823"/>
+<path d="M 586 556 C 576 590 562 622 546 650 C 540 620 540 590 544 556 Z" fill="#2b2823"/>
+<circle cx="512.0" cy="245.8" r="110.5" fill="#2b2823"/>
+<circle cx="439.3" cy="299.5" r="97.8" fill="#2b2823"/>
+<circle cx="584.7" cy="299.5" r="97.8" fill="#2b2823"/>
+<circle cx="512.0" cy="318.4" r="110.5" fill="#2b2823"/>
+<circle cx="512.0" cy="245.8" r="88.5" fill="#eeebe5"/>
+<circle cx="439.3" cy="299.5" r="75.8" fill="#eeebe5"/>
+<circle cx="584.7" cy="299.5" r="75.8" fill="#eeebe5"/>
+<circle cx="512.0" cy="318.4" r="88.5" fill="#eeebe5"/>
+<circle cx="316.0" cy="343.0" r="95.9" fill="#2b2823"/>
+<circle cx="255.3" cy="387.9" r="85.4" fill="#2b2823"/>
+<circle cx="376.7" cy="387.9" r="85.4" fill="#2b2823"/>
+<circle cx="316.0" cy="403.8" r="95.9" fill="#2b2823"/>
+<circle cx="316.0" cy="343.0" r="73.9" fill="#eeebe5"/>
+<circle cx="255.3" cy="387.9" r="63.4" fill="#eeebe5"/>
+<circle cx="376.7" cy="387.9" r="63.4" fill="#eeebe5"/>
+<circle cx="316.0" cy="403.8" r="73.9" fill="#eeebe5"/>
+<circle cx="708.0" cy="343.0" r="95.9" fill="#2b2823"/>
+<circle cx="647.3" cy="387.9" r="85.4" fill="#2b2823"/>
+<circle cx="768.7" cy="387.9" r="85.4" fill="#2b2823"/>
+<circle cx="708.0" cy="403.8" r="95.9" fill="#2b2823"/>
+<circle cx="708.0" cy="343.0" r="73.9" fill="#eeebe5"/>
+<circle cx="647.3" cy="387.9" r="63.4" fill="#eeebe5"/>
+<circle cx="768.7" cy="387.9" r="63.4" fill="#eeebe5"/>
+<circle cx="708.0" cy="403.8" r="73.9" fill="#eeebe5"/>
+<circle cx="340.0" cy="470.6" r="84.7" fill="#2b2823"/>
+<circle cx="288.5" cy="508.7" r="75.8" fill="#2b2823"/>
+<circle cx="391.5" cy="508.7" r="75.8" fill="#2b2823"/>
+<circle cx="340.0" cy="522.2" r="84.7" fill="#2b2823"/>
+<circle cx="340.0" cy="470.6" r="62.7" fill="#eeebe5"/>
+<circle cx="288.5" cy="508.7" r="53.8" fill="#eeebe5"/>
+<circle cx="391.5" cy="508.7" r="53.8" fill="#eeebe5"/>
+<circle cx="340.0" cy="522.2" r="62.7" fill="#eeebe5"/>
+<circle cx="684.0" cy="470.6" r="84.7" fill="#2b2823"/>
+<circle cx="632.5" cy="508.7" r="75.8" fill="#2b2823"/>
+<circle cx="735.5" cy="508.7" r="75.8" fill="#2b2823"/>
+<circle cx="684.0" cy="522.2" r="84.7" fill="#2b2823"/>
+<circle cx="684.0" cy="470.6" r="62.7" fill="#eeebe5"/>
+<circle cx="632.5" cy="508.7" r="53.8" fill="#eeebe5"/>
+<circle cx="735.5" cy="508.7" r="53.8" fill="#eeebe5"/>
+<circle cx="684.0" cy="522.2" r="62.7" fill="#eeebe5"/>
+<circle cx="512.0" cy="455.8" r="90.3" fill="#2b2823"/>
+<circle cx="455.9" cy="497.3" r="80.6" fill="#2b2823"/>
+<circle cx="568.1" cy="497.3" r="80.6" fill="#2b2823"/>
+<circle cx="512.0" cy="512.0" r="90.3" fill="#2b2823"/>
+<circle cx="512.0" cy="455.8" r="68.3" fill="#eeebe5"/>
+<circle cx="455.9" cy="497.3" r="58.6" fill="#eeebe5"/>
+<circle cx="568.1" cy="497.3" r="58.6" fill="#eeebe5"/>
+<circle cx="512.0" cy="512.0" r="68.3" fill="#eeebe5"/>
+</g>
+</svg>

@@ -1,0 +1,180 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 37.5rem;
+  min-height: 100vh;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--grund);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* Verknüpfungen: Hauptfarbe und immer unterstrichen */
+a {
+  color: var(--akzent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--akzent-zeiger); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+
+.sprung { position: absolute; left: -999rem; }
+.sprung:focus { left: 1.5rem; top: 0.5rem; }
+
+/* Kopf */
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem 0;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+a.name, a.name:hover { color: var(--text); text-decoration: none; }
+.logo { display: block; width: 30px; height: 30px; }
+.logo-zeichen { display: none; }
+.kopf nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.8333rem;
+}
+.kopf [aria-current] {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration-color: var(--akzent);
+  text-decoration-thickness: 2px;
+}
+
+/* Inhalt */
+main { flex: 1; padding: 3.5rem 0 5rem; }
+main > :first-child { margin-top: 0; }
+main > :last-child { margin-bottom: 0; }
+p { margin: 0 0 1rem; max-width: 31rem; }
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.2222rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.klein { font-size: 0.8333rem; color: var(--gedaempft); }
+.gross { font-size: 1.2222rem; font-weight: 600; line-height: 1.45; }
+
+/* Startseite: h2 sind Abschnittstitel */
+.seite-start h2 {
+  margin: 4rem 0 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linie);
+  font-size: 0.7222rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gedaempft);
+}
+ol { margin: 0; padding: 0; list-style: none; counter-reset: punkt; }
+ol li {
+  position: relative;
+  margin: 0 0 1.25rem;
+  max-width: 33rem;
+  padding-left: 2rem;
+  counter-increment: punkt;
+}
+ol li:last-child { margin-bottom: 0; }
+ol li::before {
+  content: counter(punkt);
+  position: absolute;
+  left: 0;
+  color: var(--gedaempft);
+}
+ol strong { display: block; font-weight: 600; }
+.art {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.35rem 0 0.35rem;
+  font-size: 0.8333rem;
+  color: var(--gedaempft);
+}
+.seite-start h3 + .art + p { margin-bottom: 2.25rem; }
+.seite-start h3 + .art + p:last-child { margin-bottom: 0; }
+
+/* Zustandsmarke: neutral, das Wort trägt die Bedeutung */
+.marke {
+  padding: 0.05rem 0.6rem;
+  border-radius: 9px;
+  background: var(--versenkt);
+  color: var(--text);
+  font-size: 0.7222rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Platzhalter: ein Satz, mehr nicht */
+.seite-platzhalter main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 0 6rem;
+}
+
+/* Fuß */
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 1.25rem 0 1.75rem;
+  border-top: 1px solid var(--linie);
+  font-size: 0.8333rem;
+}
+.fuss a { color: var(--gedaempft); }
+.fuss a:hover, .fuss [aria-current] { color: var(--text); }
+
+@media (max-width: 40rem) {
+  html { font-size: 106.25%; }
+  body { padding: 0 1.25rem; }
+  main { padding: 2rem 0 4rem; }
+  h1 { font-size: 1.6471rem; }
+  .logo { width: 28px; height: 28px; }
+}
+
+/* Dunkler Grund: Zeichen ohne Feld in der Textfarbe */
+@media (prefers-color-scheme: dark) {
+  .logo-feld { display: none; }
+  .logo-zeichen { display: block; }
+}
